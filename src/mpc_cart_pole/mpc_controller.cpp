@@ -6,9 +6,7 @@
 namespace cart_pole_controller
 {
 
-// ──────────────────────────────────────────────
 // 构造与参数校验
-// ──────────────────────────────────────────────
 LinearMpcController::LinearMpcController(const MpcConfig & cfg)
   : cfg_(cfg)
 {
@@ -20,9 +18,7 @@ LinearMpcController::LinearMpcController(const MpcConfig & cfg)
   }
 }
 
-// ──────────────────────────────────────────────
 // 设置线性模型并预计算预测矩阵
-// ──────────────────────────────────────────────
 void LinearMpcController::setModel(const Eigen::Matrix4d & A_c, const Eigen::Vector4d & B_c)
 {
   // 当前实现使用一阶前向欧拉离散化:
@@ -34,9 +30,7 @@ void LinearMpcController::setModel(const Eigen::Matrix4d & A_c, const Eigen::Vec
   model_ready_ = true;
 }
 
-// ──────────────────────────────────────────────
 // 构造滚动时域预测矩阵
-// ──────────────────────────────────────────────
 void LinearMpcController::buildPredictionMatrices()
 {
   const int nx = 4;
@@ -74,9 +68,7 @@ void LinearMpcController::buildPredictionMatrices()
   R_bar_ = cfg_.R * Eigen::MatrixXd::Identity(N, N);
 }
 
-// ──────────────────────────────────────────────
 // 控制输入限幅
-// ──────────────────────────────────────────────
 Eigen::VectorXd LinearMpcController::clipInput(const Eigen::VectorXd & u) const
 {
   Eigen::VectorXd clipped = u;
@@ -86,9 +78,7 @@ Eigen::VectorXd LinearMpcController::clipInput(const Eigen::VectorXd & u) const
   return clipped;
 }
 
-// ──────────────────────────────────────────────
 // 求解当前状态下的第一步控制量
-// ──────────────────────────────────────────────
 double LinearMpcController::solveControl(const Eigen::Vector4d & x0)
 {
   if (!model_ready_) {

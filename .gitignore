@@ -7,5 +7,3 @@ build/*
 .vscode/
 
 *.pdf
-assets/*
-!assets/推导过程

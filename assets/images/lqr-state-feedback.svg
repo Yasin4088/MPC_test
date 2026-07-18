@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="310" viewBox="0 0 980 310" role="img" aria-labelledby="title desc">
+  <title id="title">LQR state feedback control diagram</title>
+  <desc id="desc">An LQR controller measures the system state and computes a state feedback control input u equals negative K times x.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1f2937" />
+    </marker>
+    <style>
+      .plant { fill: #f0fdf4; stroke: #16a34a; stroke-width: 2; rx: 12; }
+      .ctrl { fill: #eef6ff; stroke: #2563eb; stroke-width: 2; rx: 12; }
+      .ref { fill: #fff7ed; stroke: #ea580c; stroke-width: 2; rx: 12; }
+      .line { stroke: #1f2937; stroke-width: 2.2; fill: none; marker-end: url(#arrow); }
+      .feedback { stroke: #6b7280; stroke-width: 2.2; fill: none; marker-end: url(#arrow); }
+      .text { font-family: Arial, sans-serif; fill: #111827; font-size: 20px; }
+      .small { font-family: Arial, sans-serif; fill: #374151; font-size: 16px; }
+      .math { font-family: Arial, sans-serif; fill: #111827; font-size: 22px; font-weight: 700; }
+    </style>
+  </defs>
+
+  <text x="490" y="34" text-anchor="middle" class="text" font-weight="700">LQR State Feedback Control</text>
+
+  <rect x="80" y="96" width="180" height="96" class="ref" />
+  <text x="170" y="133" text-anchor="middle" class="text" font-weight="700">Reference</text>
+  <text x="170" y="162" text-anchor="middle" class="small">x_ref, usually 0</text>
+
+  <line x1="260" y1="144" x2="350" y2="144" class="line" />
+  <text x="304" y="130" text-anchor="middle" class="small">state error</text>
+
+  <rect x="350" y="96" width="210" height="96" class="ctrl" />
+  <text x="455" y="132" text-anchor="middle" class="text" font-weight="700">LQR Controller</text>
+  <text x="455" y="164" text-anchor="middle" class="math">u = -K(x - x_ref)</text>
+
+  <line x1="560" y1="144" x2="650" y2="144" class="line" />
+  <text x="605" y="130" text-anchor="middle" class="small">u</text>
+
+  <rect x="650" y="96" width="220" height="96" class="plant" />
+  <text x="760" y="132" text-anchor="middle" class="text" font-weight="700">Linear Plant</text>
+  <text x="760" y="164" text-anchor="middle" class="small">x_dot = A x + B u</text>
+
+  <line x1="870" y1="144" x2="930" y2="144" class="line" />
+  <text x="944" y="151" class="text">x</text>
+
+  <path d="M 900 144 L 900 250 L 455 250 L 455 192" class="feedback" />
+  <text x="678" y="274" text-anchor="middle" class="small">full-state feedback</text>
+</svg>

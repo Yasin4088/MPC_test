@@ -5,9 +5,7 @@
 namespace cart_pole_controller
 {
 
-// ──────────────────────────────────────────────
 // acados 控制器入口
-// ──────────────────────────────────────────────
 AcadosMpcController::AcadosMpcController(const MpcConfig & cfg)
   : cfg_(cfg), fallback_(cfg)
 {
@@ -17,9 +15,7 @@ AcadosMpcController::AcadosMpcController(const MpcConfig & cfg)
   using_acados_backend_ = false;
 }
 
-// ──────────────────────────────────────────────
 // 设置模型
-// ──────────────────────────────────────────────
 void AcadosMpcController::setModel(const Eigen::Matrix4d & A_c, const Eigen::Vector4d & B_c)
 {
   if (using_acados_backend_) {
@@ -33,9 +29,7 @@ void AcadosMpcController::setModel(const Eigen::Matrix4d & A_c, const Eigen::Vec
   fallback_.setModel(A_c, B_c);
 }
 
-// ──────────────────────────────────────────────
 // 求解控制量
-// ──────────────────────────────────────────────
 double AcadosMpcController::solveControl(const Eigen::Vector4d & x0)
 {
   if (using_acados_backend_) {

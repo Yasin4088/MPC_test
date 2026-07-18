@@ -29,9 +29,7 @@
 
 using namespace cart_pole_controller;
 
-// ────────────────────────────────────────────────────────
 //  从 YAML 文件读取 MPC 专用参数
-// ────────────────────────────────────────────────────────
 static MpcConfig loadMpcConfig(const std::string & path)
 {
   YAML::Node root = YAML::LoadFile(path);
@@ -64,9 +62,7 @@ static MpcConfig loadMpcConfig(const std::string & path)
   return cfg;
 }
 
-// ────────────────────────────────────────────────────────
 //  将世界坐标映射到 OpenCV 画布像素列
-// ────────────────────────────────────────────────────────
 static int world_to_px(double val, double world_min, double world_max,
                        int img_min, int img_max)
 {
@@ -77,9 +73,7 @@ static int world_to_px(double val, double world_min, double world_max,
   return px;
 }
 
-// ────────────────────────────────────────────────────────
 //  绘制一帧场景到 OpenCV Mat
-// ────────────────────────────────────────────────────────
 static void drawScene(cv::Mat & img,
                       const Eigen::Vector4d & x,
                       double t, double u,
@@ -218,9 +212,7 @@ static void drawScene(cv::Mat & img,
               cv::Scalar(150, 150, 150), 1, cv::LINE_AA);
 }
 
-// ────────────────────────────────────────────────────────
 //  main
-// ────────────────────────────────────────────────────────
 int main(int argc, char * argv[])
 {
   // ── 1. 加载配置 ──
